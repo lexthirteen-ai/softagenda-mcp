@@ -1,4 +1,4 @@
-"""Build a deterministic, offline demo ZIP and verify it before extraction."""
+"""Build a deterministic, offline beta ZIP and verify it before extraction."""
 import hashlib
 import io
 import json
@@ -32,11 +32,11 @@ def paths(source):
 
 
 def contents(source):
-    require(source.is_dir() and not source.is_symlink(), "invalid demo root")
+    require(source.is_dir() and not source.is_symlink(), "invalid beta root")
     expected = json.loads(INVENTORY.read_text(encoding="utf8"))
     files = {}
     for path in sorted(paths(source)):
-        require(not path.is_symlink(), "symlink in demo")
+        require(not path.is_symlink(), "symlink in beta")
         if path.is_dir():
             continue
         name = path.relative_to(source).as_posix()
@@ -56,7 +56,7 @@ def package(source):
     buf = io.BytesIO()
     with ZipFile(buf, "w") as archive:
         for name, data in contents(source).items():
-            info = ZipInfo("softagenda-mcp-demo/" + name, (1980, 1, 1, 0, 0, 0))
+            info = ZipInfo("softagenda-mcp/" + name, (1980, 1, 1, 0, 0, 0))
             info.create_system = 3
             info.external_attr = (stat.S_IFREG | 0o644) << 16
             archive.writestr(info, data)
@@ -71,19 +71,19 @@ def verify(source, data):
         files = contents(source)
         require(len(archive.infolist()) == len(files), "entry count mismatch")
         for name, expected in files.items():
-            require(archive.read("softagenda-mcp-demo/" + name) == expected, "entry mismatch")
+            require(archive.read("softagenda-mcp/" + name) == expected, "entry mismatch")
 
 
 def main(out):
     source = ROOT
     out.mkdir(exist_ok=False)
-    path = out / "softagenda-mcp-demo.zip"
+    path = out / "softagenda-mcp.zip"
     path.write_bytes(package(source))
     data = path.read_bytes()
     verify(source, data)
     with ZipFile(io.BytesIO(data)) as archive:
         archive.extractall(out)
-    contents(out / "softagenda-mcp-demo")
+    contents(out / "softagenda-mcp")
     checksum = f"{sha(data)}  {path.name}"
     (out / "SHA256SUMS").write_text(checksum + "\n", encoding="ascii")
     print(checksum)

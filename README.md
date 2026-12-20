@@ -1,8 +1,8 @@
-# softagenda MCP · local demo
+# softagenda MCP (beta)
 
-Try the two softagenda tools with fictional notes. See a garden club conversation become a session agenda, then preview a scheduling request as a portal update. Both responses are fixed examples. This demo never contacts a provider, sends a message or creates an account.
+Try the two softagenda tools with fictional notes. See a garden club conversation become a session agenda, then preview a scheduling request as a portal update. Both responses are fixed examples. This local beta never contacts a provider, sends a message or creates an account.
 
-**Use only the examples.** The demo does not assess safety, provide therapy, diagnose, or recommend treatment. A host app may retain your conversation. Never enter personal information.
+**Use only the examples.** The beta does not assess safety, provide therapy, diagnose, or recommend treatment. A host app may retain your conversation. Never enter personal information.
 
 ## First run
 
@@ -21,9 +21,9 @@ In a client that can launch stdio servers, use the following configuration. Repl
 ```json
 {
   "mcpServers": {
-    "softagenda-demo": {
+    "softagenda-mcp": {
       "command": "node",
-      "args": ["/absolute/path/to/softagenda-mcp-demo/src/server.mjs"]
+      "args": ["/absolute/path/to/softagenda-mcp/src/server.mjs"]
     }
   }
 }

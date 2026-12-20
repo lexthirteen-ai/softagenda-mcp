@@ -1,5 +1,5 @@
 name: Report a problem
-description: Report an ordinary demo problem using only the supplied examples.
+description: Report an ordinary beta problem using only the supplied examples.
 body:
   - type: markdown
     attributes:
@@ -9,7 +9,7 @@ body:
   - type: input
     id: versions
     attributes:
-      label: Demo version or commit and Node version
+      label: Beta version or commit and Node version
     validations:
       required: true
   - type: dropdown

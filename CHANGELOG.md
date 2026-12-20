@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-rc.2 · Unreleased
+## 0.1.0-beta.1 · Unreleased
 
 - Try two fictional examples over local MCP stdio without an account or runtime dependencies.
 - Offer one example per tool, reject other inputs and require completed session initialization.

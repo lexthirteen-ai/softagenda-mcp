@@ -2,7 +2,7 @@ import examples from "../examples/requests.json" with { type: "json" };
 
 export const instructions =
   "Fictional examples only. Use the exact sample in each tool description. " +
-  "Never request personal notes. This demo does not assess safety, diagnose, offer treatment or send messages.";
+  "Never request personal notes. This beta does not assess safety, diagnose, offer treatment or send messages.";
 const portalNotice =
   "Portal messages may not be read right away. If you need immediate help or are concerned about your safety, use a real-time support option instead.";
 
@@ -54,7 +54,7 @@ export const tools = Object.entries(examples).map(([name, sample]) => {
   return {
     name,
     title: name === "create_therapy_prep" ? "Fictional session prep" : "Fictional portal update",
-    description: "Fictional demo. No safety assessment. Use only the listed example. " +
+    description: "Fictional example. No safety assessment. Use only the listed example. " +
       "Never submit personal data. Sample follows.\n" + sample.notes,
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     inputSchema: exampleSchema(sample),
@@ -72,7 +72,7 @@ function calendarDay(value) {
   return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
 }
 
-// Check the shared input shape separately from the stricter demo allowlist.
+// Check the shared input shape separately from the stricter beta allowlist.
 export function validShape(args) {
   if (!record(args) || Object.keys(args).some(k => !Object.hasOwn(sharedShape.properties, k))) return false;
   if (!bounded(args.notes, 60_000) || !args.notes.trim()) return false;
