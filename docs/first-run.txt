@@ -1,0 +1,17 @@
+softagenda MCP   /   local demonstration
+
+create_therapy_prep
+Fictional example only. No safety assessment was performed. Nothing was sent or saved by this server.
+  what happened  ·  I joined a garden club and felt nervous introducing myself.
+  topics  ·  Meeting new people
+  discussion points  ·  I want to talk about meeting new people.
+  remember  ·  Bring seeds next week.
+
+create_portal_update
+Portal messages may not be read right away. If you need immediate help or are concerned about your safety, use a real-time support option instead.
+
+Fictional example only. No safety assessment was performed. Nothing was sent or saved by this server.
+  what happened  ·  My work schedule changed.
+  what I noticed  ·  It overlaps my Tuesday appointment.
+  what I want you to know  ·  I need to reschedule.
+  what I’d like to discuss  ·  Could we move it to Thursday afternoon?

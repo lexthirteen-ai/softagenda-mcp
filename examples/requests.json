@@ -1,0 +1,18 @@
+{
+  "create_therapy_prep": {
+    "notes": "I joined a garden club. I felt nervous introducing myself. I want to talk about meeting new people and remember to bring seeds next week.",
+    "source": "Fictional garden club",
+    "period": {
+      "from": "2026-04-01",
+      "to": "2026-04-07",
+      "label": "Example week"
+    }
+  },
+  "create_portal_update": {
+    "notes": "My work schedule changed. I noticed it overlaps my Tuesday appointment. Could we move it to Thursday afternoon?",
+    "source": "Fictional scheduling request",
+    "period": {
+      "label": "Example schedule"
+    }
+  }
+}

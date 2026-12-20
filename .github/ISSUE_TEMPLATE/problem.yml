@@ -1,0 +1,30 @@
+name: Report a problem
+description: Report an ordinary demo problem using only the supplied examples.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For vulnerabilities or privacy problems, use SECURITY.md instead.
+        Omit real notes, secrets, machine paths, configuration and transcripts.
+  - type: input
+    id: versions
+    attributes:
+      label: Demo version or commit and Node version
+    validations:
+      required: true
+  - type: dropdown
+    id: example
+    attributes:
+      label: Which example?
+      options:
+        - Session prep
+        - Portal update
+        - Startup or verification
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What did you expect and what happened with the built-in example?
+    validations:
+      required: true

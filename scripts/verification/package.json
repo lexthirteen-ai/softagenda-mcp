@@ -1,0 +1,1 @@
+{"name":"softagenda-demo-verification","version":"0.0.0","private":true,"type":"module","dependencies":{"@modelcontextprotocol/sdk":"1.32.3","ajv":"8.20.0"}}

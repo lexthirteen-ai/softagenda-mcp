@@ -1,0 +1,16 @@
+{
+  "name": "softagenda-mcp-demo",
+  "version": "0.1.0-rc.2",
+  "private": true,
+  "description": "Local softagenda MCP demonstration with two fictional examples",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node evals/first-run.mjs"
+  }
+}

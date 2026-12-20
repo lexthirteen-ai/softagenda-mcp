@@ -1,0 +1,194 @@
+[
+  {
+    "name": "create_therapy_prep",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "string",
+          "maxLength": 60000,
+          "minLength": 1,
+          "enum": [
+            "I joined a garden club. I felt nervous introducing myself. I want to talk about meeting new people and remember to bring seeds next week."
+          ]
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120,
+          "enum": [
+            "Fictional garden club"
+          ]
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "type": "string",
+              "format": "date",
+              "enum": [
+                "2026-04-01"
+              ]
+            },
+            "to": {
+              "type": "string",
+              "format": "date",
+              "enum": [
+                "2026-04-07"
+              ]
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 60,
+              "enum": [
+                "Example week"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "what_happened": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "topics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "discussion_points": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "remember": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "safety_flag": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "what_happened",
+        "topics",
+        "discussion_points",
+        "remember",
+        "safety_flag"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "create_portal_update",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "notes": {
+          "type": "string",
+          "maxLength": 60000,
+          "minLength": 1,
+          "enum": [
+            "My work schedule changed. I noticed it overlaps my Tuesday appointment. Could we move it to Thursday afternoon?"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 120,
+          "enum": [
+            "Fictional scheduling request"
+          ]
+        },
+        "period": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string",
+              "maxLength": 60,
+              "enum": [
+                "Example schedule"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "notes"
+      ],
+      "additionalProperties": false
+    },
+    "outputSchema": {
+      "type": "object",
+      "properties": {
+        "what_happened": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "what_i_noticed": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "what_i_want_you_to_know": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "what_id_like_to_discuss": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "maxItems": 12
+        },
+        "safety_flag": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "what_happened",
+        "what_i_noticed",
+        "what_i_want_you_to_know",
+        "what_id_like_to_discuss",
+        "safety_flag"
+      ],
+      "additionalProperties": false
+    }
+  }
+]
