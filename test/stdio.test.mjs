@@ -10,7 +10,7 @@ const msg = (id, method, params) => JSON.stringify({ jsonrpc: "2.0", id, method,
 const init = msg(1, "initialize", { protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "example", version: "1" } });
 
 function run(lines) {
-  // Limit filesystem access to the demo. No disk writes or child processes.
+  // Limit filesystem access to the beta. No disk writes or child processes.
   const proc = spawnSync(process.execPath, ["--permission", "--allow-fs-read=" + fileURLToPath(new URL("../", import.meta.url)),
     "--import", new URL("./offline.mjs", import.meta.url).href, path], {
     input: lines.join("\r\n"), encoding: "utf8", timeout: 10000,

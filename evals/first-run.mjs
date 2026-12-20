@@ -22,7 +22,7 @@ assert.equal(child.stderr, "");
 const replies = child.stdout.trim().split("\n").map(line => JSON.parse(line));
 assert.deepEqual(replies.map(r => r.id), [1, 2, 3, 4]);
 assert.deepEqual(replies[1].result.tools.map(t => t.name), Object.keys(cases));
-console.log("softagenda MCP   /   local demonstration\n");
+console.log("softagenda MCP   /   local beta\n");
 for (const [i, name] of Object.keys(cases).entries()) {
   const result = replies[i + 2].result;
   assert.equal(result.structuredContent.safety_flag, false);

@@ -1,4 +1,4 @@
-softagenda MCP   /   local demonstration
+softagenda MCP   /   local beta
 
 create_therapy_prep
 Fictional example only. No safety assessment was performed. Nothing was sent or saved by this server.

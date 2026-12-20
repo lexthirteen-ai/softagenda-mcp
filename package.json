@@ -1,8 +1,8 @@
 {
-  "name": "softagenda-mcp-demo",
-  "version": "0.1.0-rc.2",
+  "name": "softagenda-mcp",
+  "version": "0.1.0-beta.1",
   "private": true,
-  "description": "Local softagenda MCP demonstration with two fictional examples",
+  "description": "Local softagenda MCP beta with two fictional examples",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -11,6 +11,6 @@
   "scripts": {
     "start": "node src/server.mjs",
     "test": "node --test test/*.test.mjs",
-    "demo": "node evals/first-run.mjs"
+    "example": "node evals/first-run.mjs"
   }
 }

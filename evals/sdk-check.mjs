@@ -6,7 +6,7 @@ import { resolve } from "node:path";
 
 const root = resolve(process.argv[2]);
 const samples = JSON.parse(readFileSync(resolve(root, "examples/requests.json"), "utf8"));
-const client = new Client({ name: "softagenda-demo-check", version: "1.0.0" });
+const client = new Client({ name: "softagenda-mcp-check", version: "1.0.0" });
 const transport = new StdioClientTransport({
   command: process.execPath, args: [resolve(root, "src/server.mjs")], stderr: "pipe",
 });

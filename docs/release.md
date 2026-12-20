@@ -1,6 +1,6 @@
 # Verify a source candidate
 
-Use a clean checkout, Python 3.10 or newer, Node.js 22.18 or newer and a POSIX shell. This repository contains a local demo only. The server needs no credentials, accounts, package install or network connection. Running the optional SDK check below requires npm and access to the locked packages.
+Use a clean checkout, Python 3.10 or newer, Node.js 22.18 or newer and a POSIX shell. This repository contains a local beta only. The server needs no credentials, accounts, package install or network connection. Running the optional SDK check below requires npm and access to the locked packages.
 
 ## Verify the exact files
 
@@ -11,7 +11,7 @@ set -eu
 work=$(mktemp -d)
 python3 -B scripts/test_release.py
 python3 -B scripts/release.py "$work/rc"
-root="$work/rc/softagenda-mcp-demo"
+root="$work/rc/softagenda-mcp"
 (
   cd "$root"
   node --test test/*.test.mjs

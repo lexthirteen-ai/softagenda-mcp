@@ -53,4 +53,4 @@ try {
   await client.close();
 }
 assert(!stderr);
-console.log("Exact demo contract checked. Clean shutdown.");
+console.log("Exact beta contract checked. Clean shutdown.");
